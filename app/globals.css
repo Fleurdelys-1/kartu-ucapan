@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fff9f0;
+    color: #43313a;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(255, 214, 224, 0.45) 0%, transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(230, 220, 255, 0.45) 0%, transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(213, 245, 227, 0.45) 0%, transparent 45%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Tekstur kertas scrapbook halus */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(120, 90, 100, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Washi tape semi-transparan di sudut kartu */
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.35) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  box-shadow: 0 2px 6px rgba(100, 70, 85, 0.12);
+}
+
+/* Perspektif 3D untuk efek flip kartu */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.shiny-text {
+  background-image: linear-gradient(
+    110deg,
+    #43313a 35%,
+    #f48fb1 50%,
+    #43313a 65%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 3.4s linear infinite;
+}
+
+@keyframes star-border-move {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.star-border-glow {
+  animation: star-border-move 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shiny-text,
+  .star-border-glow {
+    animation: none;
+  }
+}
