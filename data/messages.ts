@@ -47,6 +47,16 @@ export type TimelineEvent = {
   tilt?: number;
 };
 
+export type GalleryPhoto = {
+  id: string;
+  title: string;
+  caption: string;
+  emoji: string;
+  photoUrl: string | null; // [ISI: contoh "/images/gallery-1.jpg"]
+  heightClass: string;
+  color: "pink" | "peach" | "lavender" | "mint" | "cream";
+};
+
 export type TeamConfig = {
   coachName: string;
   teamName: string; // Kosongkan atau ganti dengan nama tim AFL kalian
@@ -286,6 +296,66 @@ export const TEAM_TIMELINE: TimelineEvent[] = [
     color: "pink",
     photoUrl: null, // [ISI: contoh "/images/timeline-4.jpg"]
     tilt: 2.4,
+  },
+];
+
+// ============================================================================
+// DATA MASONRY GALLERY FOTO KENANGAN (PLACEHOLDER — isi photoUrl jika ada foto)
+// ============================================================================
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: "gal-1",
+    title: "Pemanasan Pagi",
+    caption: "Muka masih seger sebelum lari keliling lapangan 😆",
+    emoji: "☀️",
+    photoUrl: null, // [ISI: contoh "/images/gallery-1.jpg"]
+    heightClass: "h-44 sm:h-52",
+    color: "peach",
+  },
+  {
+    id: "gal-2",
+    title: "Briefing Strategi",
+    caption: "Serius banget dengerin arahan Kak Afifah!",
+    emoji: "📋",
+    photoUrl: null, // [ISI: contoh "/images/gallery-2.jpg"]
+    heightClass: "h-56 sm:h-64",
+    color: "lavender",
+  },
+  {
+    id: "gal-3",
+    title: "Selfie Habis Latihan",
+    caption: "Walau keringetan, senyum tetap nomor satu ✨",
+    emoji: "🤳",
+    photoUrl: null, // [ISI: contoh "/images/gallery-3.jpg"]
+    heightClass: "h-40 sm:h-48",
+    color: "pink",
+  },
+  {
+    id: "gal-4",
+    title: "Momen Ngakak",
+    caption: "Ketawa bareng gara-gara salah passing 😂",
+    emoji: "🤣",
+    photoUrl: null, // [ISI: contoh "/images/gallery-4.jpg"]
+    heightClass: "h-52 sm:h-60",
+    color: "mint",
+  },
+  {
+    id: "gal-5",
+    title: "Jajan Bareng",
+    caption: "Es teh & camilan wajib setelah latihan panas!",
+    emoji: "🧋",
+    photoUrl: null, // [ISI: contoh "/images/gallery-5.jpg"]
+    heightClass: "h-44 sm:h-52",
+    color: "cream",
+  },
+  {
+    id: "gal-6",
+    title: "Foto Tim Full Squad",
+    caption: "Pose andalan bareng Coach kesayangan 🏆💖",
+    emoji: "🏆",
+    photoUrl: null, // [ISI: contoh "/images/gallery-6.jpg"]
+    heightClass: "h-56 sm:h-64",
+    color: "pink",
   },
 ];
 

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   COACH_PROFILE,
+  GALLERY_PHOTOS,
   MEMORIES,
   MESSAGES,
   TEAM_CONFIG,
@@ -26,6 +27,7 @@ const SupportButton = dynamic(() => import("@/components/SupportButton"));
 const MagicBento = dynamic(() => import("@/components/MagicBento"));
 const MemoryBoard = dynamic(() => import("@/components/MemoryBoard"));
 const TeamTimeline = dynamic(() => import("@/components/TeamTimeline"));
+const MasonryGallery = dynamic(() => import("@/components/MasonryGallery"));
 
 type PageStage = "intro" | "envelope" | "transition" | "main";
 
@@ -191,6 +193,11 @@ export default function HomePage() {
                   onCheer={() => setCheerCount((c) => c + 1)}
                 />
               </section>
+
+              {/* Masonry Gallery di bawah kartu ucapan */}
+              <div id="galeri" className="scroll-mt-6 w-full">
+                <MasonryGallery photos={GALLERY_PHOTOS} />
+              </div>
 
               {/* Pesan penutup (easter egg) dengan StarBorder & ShinyText */}
               <AnimatePresence>
