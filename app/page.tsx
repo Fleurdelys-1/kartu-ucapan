@@ -98,7 +98,7 @@ export default function HomePage() {
     MESSAGES.length > 0 && openedIds.length === MESSAGES.length;
 
   return (
-    <main className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 sm:py-16 z-10">
+    <main className="relative min-h-screen flex flex-col items-center justify-center px-3.5 sm:px-6 pt-16 pb-14 sm:py-16 z-10 overflow-x-hidden">
       <BackgroundDecor />
       <MusicToggle audioUrl={TEAM_CONFIG.audioUrl} />
       {stage === "transition" && (

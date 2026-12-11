@@ -1,62 +1,56 @@
 {
   "app\\page.tsx -> @/components/Envelope": {
-    "id": 1418,
+    "id": "app\\page.tsx -> @/components/Envelope",
     "files": [
-      "static/chunks/418.0583cd26fe98b5c7.js"
+      "static/chunks/_app-pages-browser_components_Envelope_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/EnvelopeTransition": {
-    "id": 1483,
+    "id": "app\\page.tsx -> @/components/EnvelopeTransition",
     "files": [
-      "static/chunks/483.bbc2d4f6180e0a80.js"
+      "static/chunks/_app-pages-browser_components_EnvelopeTransition_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/MagicBento": {
-    "id": 7677,
+    "id": "app\\page.tsx -> @/components/MagicBento",
     "files": [
-      "static/chunks/677.c7f3b88dd84a16f6.js"
+      "static/chunks/_app-pages-browser_components_MagicBento_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/MasonryGallery": {
-    "id": 9167,
+    "id": "app\\page.tsx -> @/components/MasonryGallery",
     "files": [
-      "static/chunks/167.658eb31f431526cd.js"
+      "static/chunks/_app-pages-browser_components_MasonryGallery_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/MemoryBoard": {
-    "id": 9017,
+    "id": "app\\page.tsx -> @/components/MemoryBoard",
     "files": [
-      "static/chunks/17.c148979929c1ea5f.js"
+      "static/chunks/_app-pages-browser_components_MemoryBoard_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/MessageCard": {
-    "id": 1271,
+    "id": "app\\page.tsx -> @/components/MessageCard",
     "files": [
-      "static/chunks/271.a20f35921eafe5d5.js"
+      "static/chunks/_app-pages-browser_components_MessageCard_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/SupportButton": {
-    "id": 3123,
+    "id": "app\\page.tsx -> @/components/SupportButton",
     "files": [
-      "static/chunks/123.2a8cf1171b52e677.js"
+      "static/chunks/_app-pages-browser_components_SupportButton_tsx.js"
     ]
   },
   "app\\page.tsx -> @/components/TeamTimeline": {
-    "id": 7952,
+    "id": "app\\page.tsx -> @/components/TeamTimeline",
     "files": [
-      "static/chunks/952.4e1b6e9b2ecc2f25.js"
+      "static/chunks/_app-pages-browser_components_TeamTimeline_tsx.js"
     ]
   },
-  "node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
-    "id": 5139,
+  "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
+    "id": "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
     "files": [
-      "static/chunks/139.7a5a8e93a21948c1.js"
-    ]
-  },
-  "node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
-    "id": 1646,
-    "files": [
-      "static/chunks/646.f342b7cffc01feb0.js"
+      "static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js"
     ]
   }
 }

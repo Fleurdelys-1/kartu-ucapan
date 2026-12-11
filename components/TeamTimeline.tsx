@@ -77,7 +77,7 @@ export default function TeamTimeline({ events }: TeamTimelineProps) {
                   delay: shouldReduceMotion ? 0 : idx * 0.08,
                   ease: "easeOut",
                 }}
-                className={`relative pl-12 md:pl-0 flex flex-col md:flex-row items-center gap-5 md:gap-10 ${
+                className={`relative pl-10 sm:pl-12 md:pl-0 flex flex-col md:flex-row items-center gap-5 md:gap-10 ${
                   isEven ? "" : "md:flex-row-reverse"
                 }`}
               >
@@ -107,7 +107,7 @@ export default function TeamTimeline({ events }: TeamTimelineProps) {
                         : { rotate: [baseTilt, -baseTilt, baseTilt * 0.5], scale: 1.04 }
                     }
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="relative origin-top w-52 sm:w-56 bg-white rounded-2xl p-3 pb-4 shadow-card border-2 border-pastel-cream-warm cursor-pointer"
+                    className="relative origin-top w-48 sm:w-56 bg-white rounded-2xl p-3 pb-4 shadow-card border-2 border-pastel-cream-warm cursor-pointer"
                   >
                     {/* Jepitan kayu / klip di tali */}
                     <div

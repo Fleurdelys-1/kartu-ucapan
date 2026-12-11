@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CARD_COLOR_MAP, type GalleryPhoto } from "@/data/messages";
 
@@ -8,9 +8,40 @@ type MasonryGalleryProps = {
   photos: GalleryPhoto[];
 };
 
+const RANDOM_HEIGHTS = [
+  "h-40 sm:h-48",
+  "h-56 sm:h-72",
+  "h-44 sm:h-56",
+  "h-64 sm:h-80",
+  "h-48 sm:h-60",
+  "h-36 sm:h-44",
+];
+
+type RandomizedPhoto = GalleryPhoto & {
+  randomHeightClass: string;
+};
+
 export default function MasonryGallery({ photos }: MasonryGalleryProps) {
   const [selected, setSelected] = useState<GalleryPhoto | null>(null);
+  const [items, setItems] = useState<RandomizedPhoto[]>(() =>
+    photos.map((p) => ({ ...p, randomHeightClass: p.heightClass }))
+  );
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const shuffled = [...photos];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setItems(
+      shuffled.map((photo) => ({
+        ...photo,
+        randomHeightClass:
+          RANDOM_HEIGHTS[Math.floor(Math.random() * RANDOM_HEIGHTS.length)],
+      }))
+    );
+  }, [photos]);
 
   return (
     <section
@@ -30,9 +61,9 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
         </p>
       </div>
 
-      {/* Masonry multi-kolom ringan berbasis CSS */}
-      <div className="columns-2 sm:columns-3 gap-4 space-y-4">
-        {photos.map((photo, idx) => {
+      {/* Pinterest-style Masonry tanpa bingkai: langsung foto dengan ukuran acak */}
+      <div className="columns-2 sm:columns-3 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
+        {items.map((photo, idx) => {
           const style = CARD_COLOR_MAP[photo.color] ?? CARD_COLOR_MAP.pink;
 
           return (
@@ -52,40 +83,39 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
                 ease: "easeOut",
               }}
               whileHover={
-                shouldReduceMotion ? undefined : { scale: 1.03, y: -3 }
+                shouldReduceMotion ? undefined : { scale: 1.025, y: -2 }
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-              className={`break-inside-avoid w-full text-left rounded-2xl border-2 ${style.bg} ${style.border} shadow-kawaii p-2.5 pb-3 cursor-pointer group focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50`}
+              className={`break-inside-avoid block w-full ${photo.randomHeightClass} rounded-2xl overflow-hidden shadow-kawaii cursor-pointer group relative focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/60`}
             >
-              <div
-                className={`w-full ${photo.heightClass} rounded-xl bg-white/80 overflow-hidden flex items-center justify-center relative`}
-              >
-                {photo.photoUrl ? (
-                  <img
-                    src={photo.photoUrl}
-                    alt={photo.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center gap-1.5 px-2 text-center select-none">
-                    <span aria-hidden="true" className="text-4xl">
-                      {photo.emoji}
-                    </span>
-                    <span className="text-[10px] font-semibold text-ink-secondary/80 bg-pastel-cream px-2.5 py-0.5 rounded-pill">
-                      Slot Foto
-                    </span>
-                  </div>
-                )}
-              </div>
+              {photo.photoUrl ? (
+                <img
+                  src={photo.photoUrl}
+                  alt={photo.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              ) : (
+                <div
+                  className={`w-full h-full ${style.bg} flex flex-col items-center justify-center gap-1.5 px-2 text-center select-none`}
+                >
+                  <span aria-hidden="true" className="text-4xl">
+                    {photo.emoji}
+                  </span>
+                  <span className="text-[11px] font-semibold text-ink-secondary/85 bg-white/75 px-2.5 py-0.5 rounded-pill">
+                    {photo.title}
+                  </span>
+                </div>
+              )}
 
-              <div className="mt-2 px-1">
-                <p className="text-xs sm:text-sm font-bold text-ink-primary leading-snug">
+              {/* Overlay judul halus saat hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent p-3 text-left"
+              >
+                <p className="text-xs font-semibold text-white truncate">
                   {photo.title}
-                </p>
-                <p className="mt-0.5 text-[11px] text-ink-secondary line-clamp-2">
-                  {photo.caption}
                 </p>
               </div>
             </motion.button>
@@ -104,7 +134,7 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4"
           >
             <motion.div
               initial={

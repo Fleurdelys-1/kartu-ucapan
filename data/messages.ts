@@ -71,11 +71,11 @@ export type TeamConfig = {
 // ============================================================================
 export const TEAM_CONFIG: TeamConfig = {
   coachName: "Kak Afifah",
-  teamName: "Tim AFL Kesayangan", // [ISI: ganti nama tim AFL jika ada, atau biarkan generik]
+  teamName: "Fantastic Four", // [ISI: ganti nama tim AFL jika ada, atau biarkan generik]
   closingTitle: "Untuk Coach Terbaik Kami, Kak Afifah!",
   closingMessage:
     "Terima kasih sudah sabar melatih, menyemangati, dan percaya sama kami dari latihan pertama sampai sekarang. Peluit Kak Afifah mungkin sering bikin kami ngos-ngosan, tapi dukungan Kakak selalu bikin kami pengin kasih yang terbaik. Sehat dan bahagia terus ya, Kak Afifah! 🏆💖",
-  coachPhotoUrl: null, // [ISI: ganti jadi "/images/coach-afifah.jpg" jika sudah menaruh foto]
+  coachPhotoUrl: "/images/coach-afifah.jpg", // [ISI: ganti jadi "/images/coach-afifah.jpg" jika sudah menaruh foto]
   audioUrl: "/audio/bg-music.mp3",
 };
 
@@ -355,6 +355,132 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     emoji: "🏆",
     photoUrl: null, // [ISI: contoh "/images/gallery-6.jpg"]
     heightClass: "h-56 sm:h-64",
+    color: "pink",
+  },
+  {
+    id: "gal-7",
+    title: "Latihan Passing",
+    caption: "Fokus ngejar bola biar nggak diledek Coach 😆",
+    emoji: "🏈",
+    photoUrl: null, // [ISI: contoh "/images/gallery-7.jpg"]
+    heightClass: "h-44 sm:h-52",
+    color: "mint",
+  },
+  {
+    id: "gal-8",
+    title: "Dengerin Evaluasi",
+    caption: "Muka serius padahal kaki udah gemeteran 🫡",
+    emoji: "📝",
+    photoUrl: null, // [ISI: contoh "/images/gallery-8.jpg"]
+    heightClass: "h-52 sm:h-60",
+    color: "lavender",
+  },
+  {
+    id: "gal-9",
+    title: "Rehat Minum",
+    caption: "Detik-detik paling bahagia pas peluit istirahat bunyi 💧",
+    emoji: "🥤",
+    photoUrl: null, // [ISI: contoh "/images/gallery-9.jpg"]
+    heightClass: "h-40 sm:h-48",
+    color: "peach",
+  },
+  {
+    id: "gal-10",
+    title: "Peregangan Bareng",
+    caption: "Ada yang kaku, ada yang pura-pura lentur 😅",
+    emoji: "🤸",
+    photoUrl: null, // [ISI: contoh "/images/gallery-10.jpg"]
+    heightClass: "h-56 sm:h-64",
+    color: "cream",
+  },
+  {
+    id: "gal-11",
+    title: "Pose Candid Lapangan",
+    caption: "Ketangkep kamera pas lagi lari ngebut! 📸",
+    emoji: "🏃",
+    photoUrl: null, // [ISI: contoh "/images/gallery-11.jpg"]
+    heightClass: "h-48 sm:h-56",
+    color: "pink",
+  },
+  {
+    id: "gal-12",
+    title: "Huddle Sebelum Main",
+    caption: "Teriak yel-yel tim bareng Kak Afifah 🔥",
+    emoji: "🙌",
+    photoUrl: null, // [ISI: contoh "/images/gallery-12.jpg"]
+    heightClass: "h-60 sm:h-72",
+    color: "peach",
+  },
+  {
+    id: "gal-13",
+    title: "Peluit Andalan Coach",
+    caption: "Suara yang bikin kami otomatis langsung baris rapi 📣",
+    emoji: "📣",
+    photoUrl: null, // [ISI: contoh "/images/gallery-13.jpg"]
+    heightClass: "h-40 sm:h-48",
+    color: "lavender",
+  },
+  {
+    id: "gal-14",
+    title: "Makan Bareng Tim",
+    caption: "Lelah latihan langsung kebayar kalau udah makan bareng 🍜",
+    emoji: "🍜",
+    photoUrl: null, // [ISI: contoh "/images/gallery-14.jpg"]
+    heightClass: "h-52 sm:h-60",
+    color: "mint",
+  },
+  {
+    id: "gal-15",
+    title: "Foto Aib Lucu",
+    caption: "Momen langka yang nggak boleh ilang dari arsip tim 😂",
+    emoji: "🤪",
+    photoUrl: null, // [ISI: contoh "/images/gallery-15.jpg"]
+    heightClass: "h-44 sm:h-52",
+    color: "cream",
+  },
+  {
+    id: "gal-16",
+    title: "Senyum Kemenangan",
+    caption: "Bangga banget bisa berjuang bareng di lapangan ✨",
+    emoji: "🥇",
+    photoUrl: null, // [ISI: contoh "/images/gallery-16.jpg"]
+    heightClass: "h-56 sm:h-64",
+    color: "pink",
+  },
+  {
+    id: "gal-17",
+    title: "Latihan Sore",
+    caption: "Langit senja + tawa tim, paket lengkap paling kangen 🌇",
+    emoji: "🌇",
+    photoUrl: null, // [ISI: contoh "/images/gallery-17.jpg"]
+    heightClass: "h-48 sm:h-56",
+    color: "peach",
+  },
+  {
+    id: "gal-18",
+    title: "Diskusi Taktik",
+    caption: "Bahas strategi sambil duduk melingkar di rumput 🍀",
+    emoji: "🧠",
+    photoUrl: null, // [ISI: contoh "/images/gallery-18.jpg"]
+    heightClass: "h-40 sm:h-48",
+    color: "mint",
+  },
+  {
+    id: "gal-19",
+    title: "Semangat Tak Terbatas",
+    caption: "Apapun cuacanya, tetap gas latihan bareng Coach! 💪",
+    emoji: "💪",
+    photoUrl: null, // [ISI: contoh "/images/gallery-19.jpg"]
+    heightClass: "h-52 sm:h-60",
+    color: "lavender",
+  },
+  {
+    id: "gal-20",
+    title: "Kenangan Terindah",
+    caption: "Terima kasih untuk setiap momen berharga, Kak Afifah 💖",
+    emoji: "💖",
+    photoUrl: null, // [ISI: contoh "/images/gallery-20.jpg"]
+    heightClass: "h-60 sm:h-72",
     color: "pink",
   },
 ];
