@@ -102,7 +102,9 @@ export default function MessageCard({
             >
               {/* ================= SISI DEPAN KARTU ================= */}
               <div
-                className={`backface-hidden paper-texture relative w-full min-h-[340px] sm:min-h-[390px] rounded-kawaii border-4 ${colorStyle.bg} ${colorStyle.border} shadow-card p-4 sm:p-8 flex flex-col justify-between`}
+                className={`backface-hidden paper-texture relative w-full min-h-[340px] sm:min-h-[390px] rounded-kawaii border-4 ${colorStyle.bg} ${colorStyle.border} shadow-card p-4 sm:p-8 flex flex-col justify-between ${
+                  isFlipped ? "pointer-events-none" : "pointer-events-auto"
+                }`}
               >
                 {/* Washi tape di sudut atas */}
                 <div
@@ -120,43 +122,17 @@ export default function MessageCard({
                   containerRef={cardRef}
                 />
 
-                {/* Header kartu: nama pengirim & slot polaroid mini */}
-                <div className="relative z-10 flex items-start justify-between gap-3 pt-2">
-                  <div>
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-xs font-semibold shadow-sm ${colorStyle.badge}`}
-                    >
-                      <span aria-hidden="true">🌷</span>
-                      <span>{flowerSpec.label}</span>
-                    </span>
-                    <h2 className="mt-2.5 text-xl sm:text-2xl font-bold text-ink-primary">
-                      Dari {message.name}
-                    </h2>
-                  </div>
-
-                  {/* Slot foto polaroid masing-masing anggota */}
-                  <div className="shrink-0 w-16 h-20 sm:w-24 sm:h-28 bg-white rounded-xl p-1 sm:p-1.5 pb-1.5 sm:pb-2 shadow-md rotate-3 border border-pink-100 flex flex-col items-center justify-between">
-                    {message.photoUrl ? (
-                      <img
-                        src={message.photoUrl}
-                        alt={`Foto ${message.name}`}
-                        className="w-full h-14 sm:h-20 object-cover rounded-lg"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="w-full h-14 sm:h-20 rounded-lg bg-pastel-cream flex flex-col items-center justify-center gap-0.5"
-                      >
-                        <span className="text-xl sm:text-2xl">📸</span>
-                        <span className="text-[8px] font-semibold text-ink-secondary/75">
-                          Slot Foto
-                        </span>
-                      </div>
-                    )}
-                    <span className="text-[9px] sm:text-[10px] font-hand font-bold text-ink-secondary leading-none truncate max-w-full">
-                      {message.name.split(" ")[0]}
-                    </span>
-                  </div>
+                {/* Header kartu: nama pengirim di tengah */}
+                <div className="relative z-10 flex flex-col items-center text-center pt-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-xs font-semibold shadow-sm ${colorStyle.badge}`}
+                  >
+                    <span aria-hidden="true">🌷</span>
+                    <span>{flowerSpec.label}</span>
+                  </span>
+                  <h2 className="mt-2.5 text-xl sm:text-2xl font-bold text-ink-primary">
+                    Dari {message.name}
+                  </h2>
                 </div>
 
                 {/* Isi pesan tulisan tangan */}
@@ -174,6 +150,7 @@ export default function MessageCard({
 
                   <button
                     type="button"
+                    onPointerDown={(e) => e.stopPropagation()}
                     onClick={() => setIsFlipped(true)}
                     aria-label="Balik kartu untuk melihat tanda tangan pengirim"
                     className="min-w-[44px] min-h-[44px] px-4 py-2 rounded-pill bg-white/90 hover:bg-white text-ink-primary font-semibold text-xs sm:text-sm shadow-sm border border-pink-200 transition-transform active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50"
@@ -186,7 +163,9 @@ export default function MessageCard({
               {/* ================= SISI BELAKANG KARTU ================= */}
               <div
                 style={{ transform: "rotateY(180deg)" }}
-                className={`backface-hidden paper-texture absolute inset-0 w-full h-full rounded-kawaii border-4 ${colorStyle.bg} ${colorStyle.border} shadow-card p-6 sm:p-8 flex flex-col items-center justify-between text-center`}
+                className={`backface-hidden paper-texture absolute inset-0 w-full h-full rounded-kawaii border-4 ${colorStyle.bg} ${colorStyle.border} shadow-card p-6 sm:p-8 flex flex-col items-center justify-between text-center ${
+                  isFlipped ? "pointer-events-auto z-30" : "pointer-events-none"
+                }`}
               >
                 <div
                   aria-hidden="true"
@@ -212,9 +191,10 @@ export default function MessageCard({
 
                 <button
                   type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => setIsFlipped(false)}
                   aria-label="Kembali ke sisi depan kartu"
-                  className="min-w-[44px] min-h-[44px] px-5 py-2.5 rounded-pill bg-white/90 hover:bg-white text-ink-primary font-semibold text-sm shadow-sm border border-pink-200 transition-transform active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50"
+                  className="relative z-40 min-w-[44px] min-h-[44px] px-5 py-2.5 rounded-pill bg-white/90 hover:bg-white text-ink-primary font-semibold text-sm shadow-sm border border-pink-200 transition-transform active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50 cursor-pointer"
                 >
                   Lihat Pesan Lagi 💌
                 </button>

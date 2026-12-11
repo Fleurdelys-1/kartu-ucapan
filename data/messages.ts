@@ -71,7 +71,7 @@ export type TeamConfig = {
 // ============================================================================
 export const TEAM_CONFIG: TeamConfig = {
   coachName: "Kak Afifah",
-  teamName: "Fantastic Four", // [ISI: ganti nama tim AFL jika ada, atau biarkan generik]
+  teamName: " Fantastic Four", // [ISI: ganti nama tim AFL jika ada, atau biarkan generik]
   closingTitle: "Untuk Coach Terbaik Kami, Kak Afifah!",
   closingMessage:
     "Terima kasih sudah sabar melatih, menyemangati, dan percaya sama kami dari latihan pertama sampai sekarang. Peluit Kak Afifah mungkin sering bikin kami ngos-ngosan, tapi dukungan Kakak selalu bikin kami pengin kasih yang terbaik. Sehat dan bahagia terus ya, Kak Afifah! 🏆💖",
@@ -89,7 +89,7 @@ export type CoachProfile = {
 export const COACH_PROFILE: CoachProfile = {
   badge: "✨ Kenalan Dulu Sama Coach Kami ✨",
   headline: "Siapa sih Kak Afifah itu?",
-  bio: "Kak Afifah adalah coach AFL kami yang paling sabar, seru, dan selalu punya energi positif. Di lapangan tegas kasih arahan sambil tiup peluit, tapi di luar lapangan paling perhatian dan gampang bikin kami ketawa.",
+  bio: "Terima kasih, Kak Afifah, sudah menemani kami sepanjang perjalanan di AIESEC Future Leaders. Dari sesi coaching sampai obrolan santai, Kakak selalu sabar mendengarkan, memberi arahan yang jelas, dan percaya bahwa kami bisa lebih jauh dari yang kami kira. Ini sedikit ucapan dari kami, tim yang tumbuh bersama Kakak.",
   highlights: ["Coach AFL Terhebat 🏆", "Paling Sabar 💖", "Penuh Semangat 📣"],
 };
 
@@ -99,72 +99,72 @@ export const COACH_PROFILE: CoachProfile = {
 export const MESSAGES: Message[] = [
   {
     id: "member-1",
-    name: "Nadia (Placeholder)",
+    name: "Apip",
     message:
-      "Makasih banyak Kak Afifah udah sabar banget ngajarin teknik dasar padahal kaki aku sering belibet sendiri! Berkat Kakak, sekarang aku nggak panik lagi tiap dengar suara peluit. Sehat selalu ya Coach!",
+      "Terima kasih banyak ya Kak Afifah atas semuanya selama di AFL, aku banyak banget dapat pengalaman seru dan wawasan baru, terutama soal persiapan beasiswa dan global volunteer. Makasih juga sudah selalu support kami dan mau berbagi cerita pengalaman yang inspiratif. Sesi coaching bareng Kakak selalu seru dan bikin semangat! Semoga ke depannya Kakak selalu dimudahkan dan dilancarkan dalam segala hal ya. Thank you for everything and love you, my coach 🤍",
     cardColor: "pink",
     flower: "tulip",
-    stickers: ["🏆", "💖", "✨"],
+    stickers: ["", "💖", "✨"],
     photoUrl: null, // [ISI: contoh "/images/members/member-1.jpg"]
   },
   {
     id: "member-2",
-    name: "Raka (Placeholder)",
+    name: "Refa",
     message:
       "Kak Afifah itu definisi coach galak-galak sayang—di lapangan tegas banget, tapi habis latihan selalu nanyain 'udah makan belum?'. Makasih udah selalu jadi penyemangat tim kita, Kak!",
     cardColor: "peach",
     flower: "sunflower",
-    stickers: ["📣", "⭐", "☁️"],
+    stickers: ["", "⭐", "☁️"],
     photoUrl: null, // [ISI: contoh "/images/members/member-2.jpg"]
   },
   {
     id: "member-3",
-    name: "Salsa (Placeholder)",
+    name: "Umaira",
     message:
       "Jujurly dulu aku hampir nyerah pas latihan fisik, tapi Kak Afifah bilang 'pelan-pelan aja, yang penting jalan terus'. Kalimat itu masih aku ingat sampai sekarang. Love you full, Kak Afifah!",
     cardColor: "lavender",
     flower: "lavender",
-    stickers: ["💜", "✨", "🌟"],
+    stickers: ["", "✨", "🌟"],
     photoUrl: null, // [ISI: contoh "/images/members/member-3.jpg"]
   },
   {
     id: "member-4",
-    name: "Dimas (Placeholder)",
+    name: "Naila",
     message:
       "Terima kasih Kak Afifah udah nggak pernah capek koreksi posisi dan strategi kami, bahkan pas kami lagi lemot-lemotnya. Semoga piala-piala berikutnya bisa kita angkat bareng lagi ya, Coach!",
     cardColor: "mint",
     flower: "daisy",
-    stickers: ["🏆", "🍀", "⭐"],
+    stickers: ["", "🍀", "⭐"],
     photoUrl: null, // [ISI: contoh "/images/members/member-4.jpg"]
   },
   {
     id: "member-5",
-    name: "Tania (Placeholder)",
+    name: "Najwa",
     message:
       "Hal paling berkesan dari latihan bareng Kak Afifah tuh ketawanya yang nular! Capeknya langsung ilang kalau Kakak udah bercanda di pinggir lapangan. Makasih udah bikin tim ini terasa kayak rumah.",
     cardColor: "cream",
     flower: "cherry",
-    stickers: ["🌸", "💖", "☁️"],
+    stickers: ["", "💖", "☁️"],
     photoUrl: null, // [ISI: contoh "/images/members/member-5.jpg"]
   },
   {
     id: "member-6",
-    name: "Bima (Placeholder)",
+    name: "Thania",
     message:
       "Makasih Kak Afifah buat semua evaluasi, teriakan semangat, dan traktiran minumnya pas cuaca lagi panas-panasnya. Kakak emang coach nomor satu di hati kami semua!",
     cardColor: "peach",
     flower: "rose",
-    stickers: ["📣", "🔥", "💖"],
+    stickers: ["", "🔥", "💖"],
     photoUrl: null, // [ISI: contoh "/images/members/member-6.jpg"]
   },
   {
     id: "member-7",
-    name: "Ayu (Placeholder)",
+    name: "Raisha",
     message:
       "Nggak nyangka bisa sejauh ini bareng tim, dan itu semua nggak lepas dari bimbingan Kak Afifah. Terima kasih sudah selalu percaya sama potensi kami. Jangan bosen-bosen sama kami ya, Kak!",
     cardColor: "pink",
     flower: "lily",
-    stickers: ["✨", "🏆", "🌷"],
+    stickers: ["", "🏆", "🌷"],
     photoUrl: null, // [ISI: contoh "/images/members/member-7.jpg"]
   },
 ];
@@ -209,41 +209,41 @@ export const COACH_STATS: CoachStat[] = [
 export const MEMORIES: MemoryItem[] = [
   {
     id: "mem-1",
-    title: "Latihan Pertama",
-    caption: "Masih kaku & bingung aturan, tapi Kak Afifah sabar banget!",
-    secretNote: "Fun fact: waktu itu hampir semua dari kami salah pegang bola 😭",
+    title: "Coaching Session Ke-1",
+    caption: "Akhirnya bisa ketemu langsung sama Coach untuk pertama kalinya!",
+    secretNote: "Fun fact: ini kali pertamanya ketemu coach sendiri, karena pas induction kak afifah berhalangan untuk hadir 😭",
     emoji: "🐣",
-    photoUrl: null, // [ISI: contoh "/images/momen-1.jpg"]
+    photoUrl: "/images/momen-1.jpg",
     tilt: -2.2,
     tapeColor: "bg-pastel-pink/90",
   },
   {
     id: "mem-2",
-    title: "Briefing Ngos-ngosan",
-    caption: "Muka serius dengerin strategi sambil ngatur napas.",
-    secretNote: "Sebenarnya kami fokus, cuma sambil ngarep waktu minum tiba 💧",
+    title: "Snack Thailand Dari Kak Afifah",
+    caption: "ENAAAAAAKKKKKKK BANGETTTT",
+    secretNote: "Yapss ini snack yang dibawain sama kak afifah dari Global Volunteer ke Thailand waktu itu",
     emoji: "📋",
-    photoUrl: null, // [ISI: contoh "/images/momen-2.jpg"]
+    photoUrl: "/images/momen-2.jpg",
     tilt: 1.8,
     tapeColor: "bg-pastel-mint/90",
   },
   {
     id: "mem-3",
-    title: "Habis Latihan Jajan",
-    caption: "Capeknya langsung hilang kalau udah kumpul bareng.",
-    secretNote: "Momen paling ditunggu setelah lari keliling lapangan 🧋✨",
+    title: "Coaching Session Ke-2",
+    caption: "Walau jadwal padat dan belum full team, tetap sempatin ketemu Coach!",
+    secretNote: "Disela-sela kesibukan kami semua, masih bisa menyisakan waktu untuk coaching session, walau -2 (thania sama raisha)",
     emoji: "🍡",
-    photoUrl: null, // [ISI: contoh "/images/momen-3.jpg"]
+    photoUrl: "/images/momen-3.jpg",
     tilt: -1.5,
     tapeColor: "bg-pastel-lavender/90",
   },
   {
     id: "mem-4",
-    title: "Tim Kesayangan",
-    caption: "Dari yang awalnya canggung, sekarang udah kayak keluarga.",
-    secretNote: "Semua karena Kak Afifah yang bikin suasana selalu hangat 💖",
+    title: "Coaching Session Ke-3",
+    caption: "Hujan deras nggak menghalangi kami buat tetap coaching session bareng!",
+    secretNote: "Fun fact: Sebenarnya coaching session ke-3 ini offline, cuman gara gara hujan deres tiba tiba jadi yang berhalangan buat hadir, akhirnya online lewat google meet",
     emoji: "🏆",
-    photoUrl: null, // [ISI: contoh "/images/momen-4.jpg"]
+    photoUrl: "/images/momen-4.jpg",
     tilt: 2.0,
     tapeColor: "bg-pastel-peach/90",
   },

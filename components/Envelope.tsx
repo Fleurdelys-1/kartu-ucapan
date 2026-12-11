@@ -47,7 +47,7 @@ export default function Envelope({
       className="flex flex-col items-center justify-center text-center px-4 py-8 w-full max-w-md mx-auto"
     >
       <div className="mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-pill bg-white/80 border-2 border-pastel-lavender-deep/40 shadow-sm text-xs sm:text-sm font-medium text-ink-secondary">
-        <span aria-hidden="true">🏆</span>
+        <span aria-hidden="true"></span>
         <span>{teamName}</span>
         <span aria-hidden="true">✨</span>
       </div>

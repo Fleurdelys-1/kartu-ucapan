@@ -14,10 +14,10 @@ type OpeningIntroProps = {
 };
 
 const COACH_BADGES = [
-  { label: "COACH AFL 🏆", bg: "bg-pastel-peach border-pastel-peach-deep/60", desktopPos: "top-4 left-2", rot: "-rotate-6" },
-  { label: "PALING SABAR 💖", bg: "bg-white border-pastel-lavender-deep/50", desktopPos: "top-12 right-2", rot: "rotate-6" },
-  { label: "PENUH SEMANGAT 📣", bg: "bg-pastel-lavender border-pastel-lavender-deep/60", desktopPos: "bottom-1 left-2", rot: "rotate-3" },
-  { label: "TAWA NULAR 😆", bg: "bg-pastel-mint border-pastel-mint-deep/60", desktopPos: "bottom-1 right-2", rot: "-rotate-3" },
+  { label: "COACH AFL ", bg: "bg-pastel-peach border-pastel-peach-deep/60", desktopPos: "top-4 left-2", rot: "-rotate-6" },
+  { label: "SUPPORTIVE ", bg: "bg-white border-pastel-lavender-deep/50", desktopPos: "top-12 right-2", rot: "rotate-6" },
+  { label: "PENUH SEMANGAT ", bg: "bg-pastel-lavender border-pastel-lavender-deep/60", desktopPos: "bottom-1 left-2", rot: "rotate-3" },
+  { label: "TAWA NULAR ", bg: "bg-pastel-mint border-pastel-mint-deep/60", desktopPos: "bottom-1 right-2", rot: "-rotate-3" },
 ];
 
 export default function OpeningIntro({
@@ -60,7 +60,7 @@ export default function OpeningIntro({
           </h1>
 
           <p className="text-xs sm:text-base font-bold tracking-wide uppercase text-pink-600">
-            Coach AFL Kesayangan • Pembawa Semangat Tim
+            Coach AIESEC Future Leaders • Pembimbing Kami Bertumbuh
           </p>
 
           <p className="text-sm sm:text-base leading-relaxed text-ink-secondary max-w-xl mx-auto lg:mx-0">
@@ -140,7 +140,7 @@ export default function OpeningIntro({
                   {coachName}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold text-pink-600">
-                  Head Coach • {teamName}
+                  Coach • {teamName}
                 </p>
               </div>
             </div>

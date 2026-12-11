@@ -9,7 +9,6 @@ import {
   MEMORIES,
   MESSAGES,
   TEAM_CONFIG,
-  TEAM_TIMELINE,
 } from "@/data/messages";
 import BackgroundDecor from "@/components/BackgroundDecor";
 import MusicToggle from "@/components/MusicToggle";
@@ -26,7 +25,6 @@ const MessageCard = dynamic(() => import("@/components/MessageCard"));
 const SupportButton = dynamic(() => import("@/components/SupportButton"));
 const MagicBento = dynamic(() => import("@/components/MagicBento"));
 const MemoryBoard = dynamic(() => import("@/components/MemoryBoard"));
-const TeamTimeline = dynamic(() => import("@/components/TeamTimeline"));
 const MasonryGallery = dynamic(() => import("@/components/MasonryGallery"));
 
 type PageStage = "intro" | "envelope" | "transition" | "main";
@@ -138,7 +136,7 @@ export default function HomePage() {
               {/* Header mini */}
               <header className="text-center space-y-1.5">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill bg-white/85 border border-pastel-pink-deep/40 text-xs font-semibold shadow-sm">
-                  <span aria-hidden="true">🏆</span>
+                  <span aria-hidden="true"></span>
                   <ShinyText text={TEAM_CONFIG.teamName} />
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-bold text-ink-primary">
@@ -157,11 +155,6 @@ export default function HomePage() {
               {/* Papan Kenangan Polaroid */}
               <div id="polaroid" className="scroll-mt-6 w-full">
                 <MemoryBoard memories={MEMORIES} />
-              </div>
-
-              {/* Timeline Mini Perjalanan Tim */}
-              <div id="timeline" className="scroll-mt-6 w-full">
-                <TeamTimeline events={TEAM_TIMELINE} />
               </div>
 
               {/* Kartu Ucapan Anggota Tim (di bagian paling bawah) */}
