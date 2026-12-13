@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CARD_COLOR_MAP, type GalleryPhoto } from "@/data/messages";
 
@@ -8,40 +8,9 @@ type MasonryGalleryProps = {
   photos: GalleryPhoto[];
 };
 
-const RANDOM_HEIGHTS = [
-  "h-40 sm:h-48",
-  "h-56 sm:h-72",
-  "h-44 sm:h-56",
-  "h-64 sm:h-80",
-  "h-48 sm:h-60",
-  "h-36 sm:h-44",
-];
-
-type RandomizedPhoto = GalleryPhoto & {
-  randomHeightClass: string;
-};
-
 export default function MasonryGallery({ photos }: MasonryGalleryProps) {
   const [selected, setSelected] = useState<GalleryPhoto | null>(null);
-  const [items, setItems] = useState<RandomizedPhoto[]>(() =>
-    photos.map((p) => ({ ...p, randomHeightClass: p.heightClass }))
-  );
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const shuffled = [...photos];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    setItems(
-      shuffled.map((photo) => ({
-        ...photo,
-        randomHeightClass:
-          RANDOM_HEIGHTS[Math.floor(Math.random() * RANDOM_HEIGHTS.length)],
-      }))
-    );
-  }, [photos]);
 
   return (
     <section
@@ -61,9 +30,9 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
         </p>
       </div>
 
-      {/* Pinterest-style Masonry tanpa bingkai: langsung foto dengan ukuran acak */}
-      <div className="columns-2 sm:columns-3 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
-        {items.map((photo, idx) => {
+      {/* Pinterest-style Masonry tetap sesuai urutan & rasio di data/messages.ts */}
+      <div className="columns-3 gap-2 sm:gap-4 space-y-2 sm:space-y-4">
+        {photos.map((photo, idx) => {
           const style = CARD_COLOR_MAP[photo.color] ?? CARD_COLOR_MAP.pink;
 
           return (
@@ -79,14 +48,14 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: 0.35,
-                delay: shouldReduceMotion ? 0 : idx * 0.05,
+                delay: shouldReduceMotion ? 0 : Math.min(idx, 6) * 0.04,
                 ease: "easeOut",
               }}
               whileHover={
                 shouldReduceMotion ? undefined : { scale: 1.025, y: -2 }
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-              className={`break-inside-avoid block w-full ${photo.randomHeightClass} rounded-2xl overflow-hidden shadow-kawaii cursor-pointer group relative focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/60`}
+              className={`break-inside-avoid block w-full ${photo.heightClass} rounded-2xl overflow-hidden shadow-kawaii cursor-pointer group relative focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/60`}
             >
               {photo.photoUrl ? (
                 <img
@@ -109,15 +78,13 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
                 </div>
               )}
 
-              {/* Overlay judul halus saat hover */}
-              <div
+              {/* Caption kecil di sudut kiri bawah */}
+              <span
                 aria-hidden="true"
-                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent p-3 text-left"
+                className="pointer-events-none absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 px-1.5 sm:px-2 py-0.5 rounded-pill bg-black/50 text-white text-[8px] sm:text-[10px] font-medium leading-none"
               >
-                <p className="text-xs font-semibold text-white truncate">
-                  {photo.title}
-                </p>
-              </div>
+                Click for full picture
+              </span>
             </motion.button>
           );
         })}
@@ -152,12 +119,12 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-md rounded-kawaii bg-white p-4 sm:p-5 shadow-card border-4 border-pastel-pink-deep/50 text-center"
             >
-              <div className="w-full h-64 sm:h-72 rounded-2xl bg-pastel-cream overflow-hidden flex items-center justify-center border border-pastel-pink/40">
+              <div className="w-full max-h-[62vh] min-h-[220px] rounded-2xl bg-pastel-cream overflow-hidden flex items-center justify-center border border-pastel-pink/40">
                 {selected.photoUrl ? (
                   <img
                     src={selected.photoUrl}
                     alt={selected.title}
-                    className="w-full h-full object-cover"
+                    className="w-full max-h-[62vh] object-contain"
                   />
                 ) : (
                   <div className="flex flex-col items-center gap-2 select-none">
@@ -171,17 +138,10 @@ export default function MasonryGallery({ photos }: MasonryGalleryProps) {
                 )}
               </div>
 
-              <h3 className="mt-4 font-hand text-2xl sm:text-3xl font-bold text-ink-primary">
-                {selected.title}
-              </h3>
-              <p className="mt-1 text-sm text-ink-secondary">
-                {selected.caption}
-              </p>
-
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="mt-5 min-w-[44px] min-h-[44px] px-6 py-2 rounded-pill bg-pastel-pink-deep text-white font-semibold text-sm shadow-sm hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50"
+                className="mt-4 min-w-[44px] min-h-[44px] px-6 py-2 rounded-pill bg-pastel-pink-deep text-white font-semibold text-sm shadow-sm hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-pastel-pink-deep/50"
               >
                 Tutup ✕
               </button>
