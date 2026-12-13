@@ -209,7 +209,6 @@ export default function HomePage() {
                     <StarBorder>
                       <div className="p-6 sm:p-8 text-center">
                         <div aria-hidden="true" className="text-3xl mb-2">
-                          🎉🏆💖
                         </div>
                         <h2 className="text-xl sm:text-2xl font-bold">
                           <ShinyText text={TEAM_CONFIG.closingTitle} />

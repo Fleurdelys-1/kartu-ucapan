@@ -74,7 +74,7 @@ export const TEAM_CONFIG: TeamConfig = {
   teamName: " Fantastic Four", // [ISI: ganti nama tim AFL jika ada, atau biarkan generik]
   closingTitle: "Untuk Coach Terbaik Kami, Kak Afifah!",
   closingMessage:
-    "Terima kasih sudah sabar melatih, menyemangati, dan percaya sama kami dari latihan pertama sampai sekarang. Peluit Kak Afifah mungkin sering bikin kami ngos-ngosan, tapi dukungan Kakak selalu bikin kami pengin kasih yang terbaik. Sehat dan bahagia terus ya, Kak Afifah! 🏆💖",
+    "Makasih banyak ya, Kak Afifah, udah nemenin perjalanan kami di AFL dengan penuh kesabaran dan insight yang daging banget. Dukungan dan feedback dari Kakak selalu bikin kami termotivasi buat bertumbuh dan kasih yang terbaik. Sehat dan sukses bahagia terus ya, Kak! 🏆💖",
   coachPhotoUrl: "/images/coach-afifah.jpg", // [ISI: ganti jadi "/images/coach-afifah.jpg" jika sudah menaruh foto]
   audioUrl: "/audio/bg-music.mp3",
 };
